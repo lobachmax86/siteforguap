@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сытый кадр — Профессионал-любитель фотограф еды</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #F2ECE1;
+      --text: #1F1E1C;
+      --muted: #655F56;
+      --accent: #B84A27;
+      --accent-hover: #96391C;
+      --border: #E2D9CB;
+      --radius: 6px;
+      --max-width: 1040px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Навигация */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .logo svg {
+      width: 26px;
+      height: 26px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .burger {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px 10px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Главный экран */
+    .hero {
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      font-weight: 600;
+      max-width: 780px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #FFF;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 13px 26px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      margin-left: 12px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text);
+    }
+
+    /* Общие стили секций */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 40px;
+    }
+
+    /* Обо мне */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-text p {
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-facts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fact strong {
+      display: block;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .fact span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .about-photo-card {
+      background: var(--surface);
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .about-photo-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .about-photo-caption {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Галерея (Портфолио) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .photo-card {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(31, 30, 28, 0.06);
+    }
+
+    .photo-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--surface);
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-card:hover .photo-wrap img {
+      transform: scale(1.03);
+    }
+
+    .photo-info {
+      padding: 18px 20px;
+    }
+
+    .photo-info h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .photo-info p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Лайтбокс для просмотра фото */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 19, 17, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 860px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox-content img {
+      max-height: 78vh;
+      margin: 0 auto 14px;
+      border-radius: 4px;
+    }
+
+    .lightbox-caption {
+      color: #F2ECE1;
+      font-size: 0.95rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: #FFF;
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* Контакты и форма */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    .contact-list li {
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .contact-list span {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .contact-list a {
+      font-weight: 600;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-list a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .contact-form {
+      background: var(--surface);
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-group textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      min-height: 22px;
+    }
+
+    .form-status.error {
+      color: #B42318;
+    }
+
+    .form-status.success {
+      color: #1F6B3A;
+    }
+
+    /* Футер */
+    footer {
+      background-color: #1F1E1C;
+      color: #E5DED3;
+      padding: 40px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-copy {
+      font-size: 0.9rem;
+      color: #A8A095;
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+
+    .footer-contacts a:hover {
+      color: #FFF;
+      text-decoration: underline;
+    }
+
+    .socials {
+      display: flex;
+      gap: 14px;
+    }
+
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid #3C3833;
+      border-radius: 50%;
+      color: #E5DED3;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .socials a:hover {
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: #FFF;
+    }
+
+    .socials svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Адаптив под мобильные устройства */
+    @media (max-width: 780px) {
+      .burger {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        display: none;
+      }
+
+      nav.active {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      nav li {
+        border-top: 1px solid var(--border);
+      }
+
+      nav a {
+        display: block;
+        padding: 14px 20px;
+      }
+
+      .hero {
+        padding: 48px 0 44px;
+      }
+
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 10px;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .about-grid,
+      .gallery-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#hero" class="logo">
+        <!-- Адаптивная SVG-иконка камеры/тарелки -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+          <circle cx="12" cy="13" r="3.5"/>
+        </svg>
+        <span>Сытый кадр</span>
+      </a>
+
+      <button class="burger" id="burgerBtn" aria-label="Открыть меню">Меню</button>
+
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#hero">Главная</a></li>
+          <li><a href="#about">Обо мне</a></li>
+          <li><a href="#portfolio">Портфолио</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Главная -->
+    <section id="hero" class="hero">
+      <div class="container">
+        <span class="hero-tag">Профессионал-любитель · Фуд-фотография</span>
+        <h1>Снимаю еду такой, <em>какая она есть</em> — пока не остыла</h1>
+        <p class="hero-lead">
+          Без пластиковых муляжей, клея ПВА вместо молока и трёхчасовой возни со светом.
+          Фотографирую живые блюда на телефон — от рамена в полночь до витрины местной пекарни.
+        </p>
+        <div>
+          <a href="#portfolio" class="btn">Смотреть кадры</a>
+          <a href="#contacts" class="btn-outline">Позвать на съёмку</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <h2 class="section-title">Кто такой «профессионал-любитель»</h2>
+            <p>
+              Я не держу фотостудию с софтбоксами и не укладываю петрушку пинцетом.
+              Мой принцип простой: если блюдо выглядит вкусно в жизни, его достаточно поймать
+              под правильным углом, пока на тарелке ещё не застыл соус.
+            </p>
+            <p>
+              Снимаю для локальных кофеен (домашняя кофемашина), пекарен (домашняя духовка), домашних кондитеров и просто для тех,
+              кому нужны честные, аппетитные фото.
+              Всё, что попадает в кадр, после съёмки проходит обязательную дегустацию.
+            </p>
+            <div class="about-facts">
+              <div class="fact">
+                <strong>0%</strong>
+                <span>пластикового реквизита</span>
+              </div>
+              <div class="fact">
+                <strong>2 минуты</strong>
+                <span>от подачи до готового кадра</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="about-photo-card">
+            <img src="PXL_20250716_172342633.PORTRAIT.jpg" alt="Голубь на парапете в закатном свете">
+            <figcaption class="about-photo-caption">
+              Это тоже своего рода еда, если посмотреть под нужным углом (желательно градусов 180).
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Портфолио -->
+    <section id="portfolio">
+      <div class="container">
+        <h2 class="section-title">Избранные работы</h2>
+
+        <div class="gallery-grid">
+          <article class="photo-card" data-full="PXL_20250819_162523092.jpg" data-caption="Ночной рамен «Домашний мишлен» — яйцо всмятку, салями, ветчина и нори.">
+            <div class="photo-wrap">
+              <img src="PXL_20250819_162523092.jpg" alt="Лапша рамен с яйцом всмятку, колбасой и нори">
+            </div>
+            <div class="photo-info">
+              <h3>Ночной рамен</h3>
+              <p>Я его тогда идеально приготовил, как же вкусно было.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-full="PXL_20250722_123936134.jpg" data-caption="Побег из пекарни — репортажный кадр с противня.">
+            <div class="photo-wrap">
+              <img src="PXL_20250722_123936134.jpg" alt="Свежая выпечка и сосиска в тесте на противне">
+            </div>
+            <div class="photo-info">
+              <h3>Побег сосиски</h3>
+              <p>Фото с места работы, было забавно</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-full="PXL_20250728_160412194.jpg" data-caption="Шоколадный торт на бирюзе — мягкий вечерний свет.">
+            <div class="photo-wrap">
+              <img src="PXL_20250728_160412194.jpg" alt="Кусок шоколадного торта с клубникой на бирюзовой тарелке">
+            </div>
+            <div class="photo-info">
+              <h3>Шоколадный торт на тарелке</h3>
+              <p>Невероятная композиция преломлений, переотражений, бликов, контраста, яркости, насыщенности, фотонов света и световой волны.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-full="PXL_20250713_054724266.jpg" data-caption="Бэкстейдж: сэндвич на чиабатте, весы и честная кухня.">
+            <div class="photo-wrap">
+              <img src="PXL_20250713_054724266.jpg" alt="Сэндвич на ржаной чиабатте на разделочной доске рядом с весами">
+            </div>
+            <div class="photo-info">
+              <h3>Сэндвич крутой</h3>
+              <p>Тоже фото с места работы (надеюсь никогда снова не придётся, но сэндвичи вкусные).</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts">
+      <div class="container">
+        <div class="contacts-grid">
+          <div>
+            <h2 class="section-title">Обсудить съёмку</h2>
+            <p class="section-subtitle" style="margin-bottom: 24px;">
+              Нужно отснять обновлённое меню, витрину пекарни или домашние десерты? Пиши — договоримся о времени и условиях.
+            </p>
+            <ul class="contact-list">
+              <li>
+                <span>Телефон</span>
+                <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+              </li>
+              <li>
+                <span>Почта</span>
+                <a href="mailto:foodphoto@example.ru">foodphoto@example.ru</a>
+              </li>
+              <li>
+                <span>Локация</span>
+                Санкт-Петербург и выезд по договорённости
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="name">Ваше имя</label>
+              <input type="text" id="name" name="name" placeholder="Например, Алексей" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="name@mail.ru" required>
+            </div>
+            <div class="form-group">
+              <label for="message">Сообщение</label>
+              <textarea id="message" name="message" placeholder="Что будем снимать и когда?" required></textarea>
+            </div>
+            <button type="submit" class="btn">Отправить заявку</button>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        © 2026 «Сытый кадр». Профессионал-любитель фотограф еды. ВСЕ ПРАВА ЗАРЕГИСТРИРОВАННЫ!
+      </div>
+
+      <div class="footer-contacts">
+        <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+        <a href="mailto:foodphoto@example.ru">foodphoto@example.ru</a>
+      </div>
+
+      <div class="socials" aria-label="Социальные сети">
+        <a href="https://t.me/username" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/>
+          </svg>
+        </a>
+        <a href="https://vk.com/username" target="_blank" rel="noopener" aria-label="ВКонтакте">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.341 1.26 2.14 1.818.605.422 1.064.33 1.064.33l2.137-.03s1.117-.071.588-.964c-.043-.073-.308-.661-1.588-1.87-1.34-1.264-1.16-1.059.453-3.246.983-1.332 1.376-2.145 1.253-2.493-.117-.332-.84-.244-.84-.244l-2.406.015s-.178-.025-.31.056c-.13.079-.212.262-.212.262s-.382 1.03-.89 1.907c-1.07 1.85-1.499 1.948-1.674 1.832-.407-.267-.305-1.075-.305-1.648 0-1.793.267-2.54-.521-2.733-.262-.065-.454-.107-1.123-.114-.858-.009-1.585.003-1.996.208-.274.136-.485.44-.356.457.159.022.519.099.71.363.246.341.237 1.107.237 1.107s.142 2.11-.33 2.371c-.325.18-.77-.187-1.725-1.865-.489-.859-.859-1.81-.859-1.81s-.07-.176-.198-.271c-.154-.115-.37-.151-.37-.151l-2.286.015s-.343.01-.469.161c-.112.135-.009.414-.009.414s1.79 4.258 3.817 6.404c1.858 1.967 3.968 1.838 3.968 1.838h.956z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно для просмотра фото -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightboxImg">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    // Мобильное меню
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mainNav = document.getElementById('mainNav');
+
+    burgerBtn.addEventListener('click', () => {
+      mainNav.classList.toggle('active');
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('active');
+      });
+    });
+
+    // Лайтбокс для галереи
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.photo-card').forEach(card => {
+      card.addEventListener('click', () => {
+        lightboxImg.src = card.dataset.full;
+        lightboxImg.alt = card.dataset.caption;
+        lightboxCaption.textContent = card.dataset.caption;
+        lightbox.classList.add('open');
+      });
+    });
+
+    const closeLightbox = () => lightbox.classList.remove('open');
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Валидация формы (включая явную проверку на @)
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('formStatus');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !message) {
+        statusEl.textContent = 'Заполните имя и сообщение, чтобы я знал, что снимать.';
+        statusEl.className = 'form-status error';
+        return;
+      }
+
+      if (!email.includes('@') || email.indexOf('@') === 0 || email.indexOf('@') === email.length - 1) {
+        statusEl.textContent = 'Проверьте email: в адресе обязательно должен быть символ @.';
+        statusEl.className = 'form-status error';
+        return;
+      }
+
+      statusEl.textContent = `Спасибо, ${name}! Заявка принята, скоро отвечу на ${email}.`;
+      statusEl.className = 'form-status success';
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
